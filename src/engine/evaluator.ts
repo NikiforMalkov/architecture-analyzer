@@ -10,6 +10,7 @@ import type {
   SimulationResult,
 } from './types';
 import { evaluateRulesForNode } from './rules';
+import { TRANSLATIONS, type Lang } from '../i18n';
 
 export function statusFromUtilization(u: number): HealthStatus {
   if (u >= 0.95) return 'critical';
@@ -73,8 +74,10 @@ export function evaluateArchitecture(
   nodes: Node<ArchNodeData>[],
   edges: Edge<ArchEdgeData>[],
   globalRps: number,
-  peakMultiplier: number
+  peakMultiplier: number,
+  lang: Lang = 'en'
 ): SimulationResult {
+  const t = TRANSLATIONS[lang];
   const effectiveRps = Math.round(globalRps * peakMultiplier);
   const nodeMap = new Map(nodes.map((n) => [n.id, n]));
   const outgoing = new Map<string, Edge<ArchEdgeData>[]>();
@@ -199,12 +202,12 @@ export function evaluateArchitecture(
       const totalNetMbps = Math.max(10, data.networkMbps * instances);
       const netUtil = bandwidthMbps / totalNetMbps;
       metrics.push({
-        label: 'Сеть',
+        label: t.metricLabels.network,
         key: 'network',
         utilization: netUtil,
         displayPercent: Math.min(100, Math.round(netUtil * 100)),
-        usedText: `${Math.round(bandwidthMbps)} Мбит/с`,
-        limitText: `${totalNetMbps} Мбит/с`,
+        usedText: `${Math.round(bandwidthMbps)} ${t.unitMbps}`,
+        limitText: `${totalNetMbps} ${t.unitMbps}`,
         status: statusFromUtilization(netUtil),
       });
 
@@ -251,12 +254,12 @@ export function evaluateArchitecture(
           const diskUtil = writeMbS / limitWriteMbS;
           if (writeRps > 0) {
             metrics.push({
-              label: 'Запись',
+              label: t.metricLabels.disk,
               key: 'disk',
               utilization: diskUtil,
               displayPercent: Math.min(100, Math.round(diskUtil * 100)),
-              usedText: `${writeMbS.toFixed(1)} МБ/с`,
-              limitText: `${limitWriteMbS} МБ/с`,
+              usedText: `${writeMbS.toFixed(1)} ${t.unitMbS}`,
+              limitText: `${limitWriteMbS} ${t.unitMbS}`,
               status: statusFromUtilization(diskUtil),
             });
           }
@@ -274,7 +277,7 @@ export function evaluateArchitecture(
       const totalConc = Math.max(1, data.maxConcurrency * instances);
       const concUtil = concurrencyL / totalConc;
       metrics.push({
-        label: data.kind === 'database' ? 'Пул БД' : 'Пул',
+        label: data.kind === 'database' ? t.metricLabels.dbPool : t.metricLabels.pool,
         key: 'concurrency',
         utilization: concUtil,
         displayPercent: Math.min(100, Math.round(concUtil * 100)),
@@ -319,15 +322,21 @@ export function evaluateArchitecture(
     const warnings =
       data.kind === 'client'
         ? []
-        : evaluateRulesForNode(node.id, data, metrics, {
-            inRps,
-            readRps,
-            writeRps,
-            bandwidthMbps,
-            concurrencyL,
-            effectiveLatencyMs: finalLatencyMs,
-            baseLatencyMs,
-          });
+        : evaluateRulesForNode(
+            node.id,
+            data,
+            metrics,
+            {
+              inRps,
+              readRps,
+              writeRps,
+              bandwidthMbps,
+              concurrencyL,
+              effectiveLatencyMs: finalLatencyMs,
+              baseLatencyMs,
+            },
+            lang
+          );
 
     allWarnings.push(...warnings);
 

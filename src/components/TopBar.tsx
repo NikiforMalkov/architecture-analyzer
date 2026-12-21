@@ -51,18 +51,19 @@ export function TopBar() {
         <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
           {PRESETS.map((p) => {
             const active = p.id === activePresetId;
+            const meta = t.presetMeta[p.id];
             return (
               <button
                 key={p.id}
                 onClick={() => loadPreset(p.id)}
-                title={p.description}
+                title={meta?.description ?? p.description}
                 className={`px-2.5 py-1.5 rounded-lg text-[11.5px] font-medium whitespace-nowrap transition-all border ${
                   active
                     ? 'bg-sky-500/15 text-sky-300 border-sky-500/40'
                     : 'bg-slate-900/60 text-slate-400 border-slate-800 hover:text-slate-200 hover:border-slate-700'
                 }`}
               >
-                {p.name}
+                {meta?.name ?? p.name}
               </button>
             );
           })}

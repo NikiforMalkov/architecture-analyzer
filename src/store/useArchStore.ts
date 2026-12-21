@@ -184,19 +184,23 @@ export const useArchStore = create<ArchState>((set, get) => ({
     if (typeof window !== 'undefined') {
       window.localStorage.setItem('archsim_lang', lang);
     }
-    set({ lang });
+    const { nodes, edges, globalRps, peakMultiplier } = get();
+    set({
+      lang,
+      simulation: evaluateArchitecture(nodes, edges, globalRps, peakMultiplier, lang),
+    });
   },
 
   setGlobalRps: (rps) => {
-    const { nodes, edges, peakMultiplier } = get();
+    const { nodes, edges, peakMultiplier, lang } = get();
     set({
       globalRps: rps,
-      simulation: evaluateArchitecture(nodes, edges, rps, peakMultiplier),
+      simulation: evaluateArchitecture(nodes, edges, rps, peakMultiplier, lang),
     });
   },
 
   setGlobalPayloadKb: (payloadKb) => {
-    const { nodes, edges, globalRps, peakMultiplier } = get();
+    const { nodes, edges, globalRps, peakMultiplier, lang } = get();
     const updatedEdges = edges.map((e) => ({
       ...e,
       data: {
@@ -207,21 +211,22 @@ export const useArchStore = create<ArchState>((set, get) => ({
     set({
       globalPayloadKb: payloadKb,
       edges: updatedEdges,
-      simulation: evaluateArchitecture(nodes, updatedEdges, globalRps, peakMultiplier),
+      simulation: evaluateArchitecture(nodes, updatedEdges, globalRps, peakMultiplier, lang),
     });
   },
 
   setPeakMultiplier: (mult) => {
-    const { nodes, edges, globalRps } = get();
+    const { nodes, edges, globalRps, lang } = get();
     set({
       peakMultiplier: mult,
-      simulation: evaluateArchitecture(nodes, edges, globalRps, mult),
+      simulation: evaluateArchitecture(nodes, edges, globalRps, mult, lang),
     });
   },
 
   loadPreset: (presetId) => {
     const preset = PRESETS.find((p) => p.id === presetId);
     if (!preset) return;
+    const { lang } = get();
     const nodes = preset.nodes.map((n) => ({ ...n, data: { ...n.data } }));
     const edges = preset.edges.map((e) => ({ ...e, data: e.data ? { ...e.data } : undefined }));
     const presetPayload = edges[0]?.data?.payloadKb ?? 16;
@@ -234,7 +239,7 @@ export const useArchStore = create<ArchState>((set, get) => ({
       peakMultiplier: preset.defaultPeak,
       selectedNodeId: null,
       selectedEdgeId: null,
-      simulation: evaluateArchitecture(nodes, edges, preset.defaultRps, preset.defaultPeak),
+      simulation: evaluateArchitecture(nodes, edges, preset.defaultRps, preset.defaultPeak, lang),
     });
   },
 

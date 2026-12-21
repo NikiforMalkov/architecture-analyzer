@@ -136,8 +136,11 @@ export function InspectorPanel() {
               </select>
               {d.runtime && (
                 <p className="text-[10.5px] text-slate-400 leading-snug pt-0.5">
-                  {RUNTIME_PROFILES[d.runtime].concurrencyModel} ·{' '}
-                  {RUNTIME_PROFILES[d.runtime].rpsPerVcpuHint}
+                  {t.runtimeMeta[d.runtime]?.concurrencyModel ??
+                    RUNTIME_PROFILES[d.runtime].concurrencyModel}{' '}
+                  ·{' '}
+                  {t.runtimeMeta[d.runtime]?.rpsPerVcpuHint ??
+                    RUNTIME_PROFILES[d.runtime].rpsPerVcpuHint}
                 </p>
               )}
             </label>
