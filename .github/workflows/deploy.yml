@@ -24,7 +24,7 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
           cache: "npm"
 
       - name: Setup Pages
@@ -34,8 +34,11 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Type check
+        run: npx tsc -b
+
       - name: Build
-        run: npm run build -- --base="${{ steps.pages.outputs.base_path }}/"
+        run: npx vite build --base="${{ steps.pages.outputs.base_path || '' }}/"
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
