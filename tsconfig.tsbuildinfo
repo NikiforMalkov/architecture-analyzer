@@ -1,0 +1,1 @@
+{"root":["./src/App.tsx","./src/i18n.ts","./src/main.tsx","./src/components/ArchNode.tsx","./src/components/InspectorPanel.tsx","./src/components/TopBar.tsx","./src/components/TrafficEdge.tsx","./src/engine/evaluator.ts","./src/engine/presets.ts","./src/engine/profiles.ts","./src/engine/rules.ts","./src/engine/types.ts","./src/store/useArchStore.ts"],"version":"5.7.3"}
