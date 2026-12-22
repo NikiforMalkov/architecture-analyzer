@@ -81,9 +81,9 @@ export const TrafficEdge = memo(
               transform: `translate(-50%, -50%) translate(${labelX}px,${labelY}px)`,
               pointerEvents: 'all',
             }}
-            className={`nodrag nopan px-2 py-0.5 rounded-full text-[10px] font-medium bg-slate-900/95 border shadow-md tabular-nums cursor-pointer transition-all ${
+            className={`nodrag nopan whitespace-nowrap px-2 py-0.5 rounded-full text-[10px] font-medium bg-slate-900/95 border shadow-md tabular-nums cursor-pointer transition-all z-10 hover:z-20 ${
               LABEL_BORDER[status]
-            } ${selected ? 'ring-2 ring-sky-400 scale-105' : 'hover:scale-105'}`}
+            } ${selected ? 'ring-2 ring-sky-400 scale-105 z-20' : 'hover:scale-105'}`}
           >
             <span>{formatRps(rps)} RPS</span>
             <span className="text-slate-500 mx-1">·</span>

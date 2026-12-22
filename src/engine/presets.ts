@@ -39,7 +39,7 @@ export const PRESETS: ArchPreset[] = [
       {
         id: 'lb-1',
         type: 'archNode',
-        position: { x: 280, y: 180 },
+        position: { x: 440, y: 180 },
         data: {
           label: 'Nginx / LB',
           kind: 'loadBalancer',
@@ -56,7 +56,7 @@ export const PRESETS: ArchPreset[] = [
       {
         id: 'api-1',
         type: 'archNode',
-        position: { x: 540, y: 180 },
+        position: { x: 840, y: 180 },
         data: {
           label: 'API Service',
           kind: 'service',
@@ -74,7 +74,7 @@ export const PRESETS: ArchPreset[] = [
       {
         id: 'db-1',
         type: 'archNode',
-        position: { x: 840, y: 180 },
+        position: { x: 1240, y: 180 },
         data: {
           label: 'PostgreSQL',
           kind: 'database',
@@ -145,7 +145,7 @@ export const PRESETS: ArchPreset[] = [
       {
         id: 'api-go',
         type: 'archNode',
-        position: { x: 280, y: 190 },
+        position: { x: 430, y: 190 },
         data: {
           label: 'Go Gateway',
           kind: 'service',
@@ -163,7 +163,7 @@ export const PRESETS: ArchPreset[] = [
       {
         id: 'redis-1',
         type: 'archNode',
-        position: { x: 580, y: 70 },
+        position: { x: 830, y: 60 },
         data: {
           label: 'Redis Cache',
           kind: 'cache',
@@ -183,7 +183,7 @@ export const PRESETS: ArchPreset[] = [
       {
         id: 'pg-primary',
         type: 'archNode',
-        position: { x: 880, y: 190 },
+        position: { x: 1230, y: 200 },
         data: {
           label: 'Postgres Primary',
           kind: 'database',
@@ -261,7 +261,7 @@ export const PRESETS: ArchPreset[] = [
       {
         id: 'ingest-1',
         type: 'archNode',
-        position: { x: 260, y: 180 },
+        position: { x: 420, y: 180 },
         data: {
           label: 'Ingest API (Go)',
           kind: 'service',
@@ -279,7 +279,7 @@ export const PRESETS: ArchPreset[] = [
       {
         id: 'kafka-1',
         type: 'archNode',
-        position: { x: 540, y: 180 },
+        position: { x: 820, y: 180 },
         data: {
           label: 'Kafka Broker',
           kind: 'queue',
@@ -296,7 +296,7 @@ export const PRESETS: ArchPreset[] = [
       {
         id: 'ch-1',
         type: 'archNode',
-        position: { x: 840, y: 180 },
+        position: { x: 1220, y: 180 },
         data: {
           label: 'ClickHouse',
           kind: 'database',
@@ -368,7 +368,7 @@ export const PRESETS: ArchPreset[] = [
       {
         id: 'php-1',
         type: 'archNode',
-        position: { x: 300, y: 190 },
+        position: { x: 430, y: 190 },
         data: {
           label: 'Laravel / PHP-FPM',
           kind: 'service',
@@ -386,7 +386,7 @@ export const PRESETS: ArchPreset[] = [
       {
         id: 'pg-1',
         type: 'archNode',
-        position: { x: 640, y: 90 },
+        position: { x: 850, y: 80 },
         data: {
           label: 'PostgreSQL',
           kind: 'database',
@@ -408,7 +408,7 @@ export const PRESETS: ArchPreset[] = [
       {
         id: 'ext-1',
         type: 'archNode',
-        position: { x: 640, y: 290 },
+        position: { x: 850, y: 300 },
         data: {
           label: 'Payment API (внешний)',
           kind: 'externalApi',

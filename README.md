@@ -2,6 +2,14 @@
 
 Interactive **Back-of-the-Envelope Estimator** built with React, TypeScript, Vite, Tailwind CSS, React Flow (`@xyflow/react`), and Zustand. Drag a single RPS slider and watch which node hits its ceiling first — connection pool, network bandwidth, CPU, RAM, or disk IOPS.
 
+![ArchSim — CRUD: Node.js + Postgres bottleneck analysis](docs/screenshots/overview.png)
+
+### Screenshots / Скриншоты
+
+| `CRUD: Node.js + Postgres` | `PHP-FPM + External API` |
+| --- | --- |
+| ![CRUD: Node.js + Postgres](docs/screenshots/overview.png) | ![PHP-FPM + External API](docs/screenshots/preset-php-fpm-external.png) |
+
 ---
 
 ## English
