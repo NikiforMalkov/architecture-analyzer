@@ -153,6 +153,10 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
         name: 'PHP-FPM + External API',
         description: 'Монолит на PHP/Laravel, где медленный внешний API быстро съедает max_children',
       },
+      'python-fastapi-celery': {
+        name: 'FastAPI + Celery + Postgres',
+        description: 'Python API с выносом тяжёлых задач в Celery-воркеры (высокий расход RAM на prefork)',
+      },
     },
     runtimeMeta: {
       nodejs: {
@@ -171,9 +175,21 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
         concurrencyModel: 'Event Loop + GIL (Uvicorn workers)',
         rpsPerVcpuHint: '~500–2 000 RPS (async I/O)',
       },
+      'python-litestar': {
+        concurrencyModel: 'ASGI Event Loop (лёгкий роутер)',
+        rpsPerVcpuHint: '~800–2 800 RPS (async I/O)',
+      },
       'python-sync': {
         concurrencyModel: 'GIL / Синхронные воркеры (Gunicorn)',
         rpsPerVcpuHint: '~100–300 RPS',
+      },
+      'python-flask': {
+        concurrencyModel: 'GIL / Синхронные воркеры (WSGI)',
+        rpsPerVcpuHint: '~150–450 RPS',
+      },
+      'python-celery': {
+        concurrencyModel: 'Prefork-воркеры (фоновые задачи)',
+        rpsPerVcpuHint: '~50–200 задач/с',
       },
       go: {
         concurrencyModel: 'Goroutines (M:N планировщик)',
@@ -297,6 +313,10 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
         name: 'PHP-FPM + External API',
         description: 'PHP/Laravel monolith where a slow external API quickly exhausts max_children',
       },
+      'python-fastapi-celery': {
+        name: 'FastAPI + Celery + Postgres',
+        description: 'Python API offloading heavy tasks to Celery workers (high prefork RAM usage)',
+      },
     },
     runtimeMeta: {
       nodejs: {
@@ -315,9 +335,21 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
         concurrencyModel: 'Event Loop + GIL (Uvicorn workers)',
         rpsPerVcpuHint: '~500–2,000 RPS (async I/O)',
       },
+      'python-litestar': {
+        concurrencyModel: 'ASGI Event Loop (lightweight router)',
+        rpsPerVcpuHint: '~800–2,800 RPS (async I/O)',
+      },
       'python-sync': {
         concurrencyModel: 'GIL / Sync workers (Gunicorn)',
         rpsPerVcpuHint: '~100–300 RPS',
+      },
+      'python-flask': {
+        concurrencyModel: 'GIL / Sync workers (WSGI)',
+        rpsPerVcpuHint: '~150–450 RPS',
+      },
+      'python-celery': {
+        concurrencyModel: 'Prefork workers (background tasks)',
+        rpsPerVcpuHint: '~50–200 tasks/s',
       },
       go: {
         concurrencyModel: 'Goroutines (M:N scheduler)',

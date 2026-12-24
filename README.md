@@ -17,7 +17,7 @@ Interactive **Back-of-the-Envelope Estimator** built with React, TypeScript, Vit
 ### Features
 - **DAG Traffic Evaluator**: Computes `RPS`, `Read/Write ratio`, `Fan-out`, `Cache Hit Ratio`, and `Network Bandwidth (Mbps)` across the entire graph in real time.
 - **Little's Law & Queuing Theory**: Calculates active concurrency via `L = λ × W` and latency degradation using `M/M/1`: `W = W₀ / (1 - ρ)`.
-- **Runtime Profiles**: Node.js (Fastify, Express, NestJS), Python (FastAPI async / Django sync), Go (Goroutines), and PHP (Nginx + PHP-FPM, Apache mod_php, Laravel, Symfony, Yii2).
+- **Runtime Profiles**: Node.js (Fastify, Express, NestJS), Python (FastAPI, Litestar, Django, Flask, Celery), Go (Goroutines), and PHP (Nginx + PHP-FPM, Apache mod_php, Laravel, Symfony, Yii2).
 - **Database Profiles**: PostgreSQL, ClickHouse (including *Too many parts* small-batch INSERT detection), Redis, and MongoDB.
 - **Deterministic Rule Engine**: Generates actionable engineering recommendations (gzip/Brotli/gRPC, PgBouncer, Redis cache-aside, Kafka batching, read replicas, sharding).
 - **Ready-to-use Presets**:
@@ -25,6 +25,7 @@ Interactive **Back-of-the-Envelope Estimator** built with React, TypeScript, Vit
   2. `Go + Redis + Postgres`
   3. `Kafka + ClickHouse`
   4. `PHP-FPM + External API`
+  5. `FastAPI + Celery + Postgres`
 - **i18n**: Built-in **RU / EN** language switcher in the top bar.
 
 ### Quick Start
@@ -47,14 +48,15 @@ npm run build
 ### Возможности
 - **DAG Evaluator (движок расчёта)**: считает `RPS`, `Read/Write`, `Fan-out`, `Cache Hit Ratio` и `Network Bandwidth (Мбит/с)` на каждом узле и ребре в реальном времени.
 - **Закон Литтла и теория очередей**: оценивает конкурентность по формуле `L = λ × W` и рост задержек по модели `M/M/1`: `W = W₀ / (1 - ρ)`.
-- **Профили рантаймов**: Node.js (Fastify, Express, NestJS), Python (FastAPI async / Django sync), Go (Goroutines), PHP (Nginx + PHP-FPM, Apache mod_php, Laravel, Symfony, Yii2).
+- **Профили рантаймов**: Node.js (Fastify, Express, NestJS), Python (FastAPI, Litestar, Django, Flask, Celery), Go (Goroutines), PHP (Nginx + PHP-FPM, Apache mod_php, Laravel, Symfony, Yii2).
 - **Профили БД**: PostgreSQL, ClickHouse (с проверкой риска *Too many parts* при мелких INSERT), Redis, MongoDB.
 - **Rule Engine (рекомендатор)**: выдаёт конкретные советы при перегрузке (gzip/Brotli/gRPC, PgBouncer, Redis cache-aside, батчинг через Kafka, read-реплики, шардирование).
-- **4 готовых пресета**:
+- **5 готовых пресетов**:
   1. `CRUD: Node.js + Postgres`
   2. `Go + Redis + Postgres`
   3. `Kafka + ClickHouse`
   4. `PHP-FPM + External API`
+  5. `FastAPI + Celery + Postgres`
 - **Локализация (i18n)**: встроенный переключатель **RU / EN** в верхней панели.
 
 ### Быстрый старт

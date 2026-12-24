@@ -66,17 +66,23 @@ export function evaluateRulesForNode(
       data.runtime === 'nodejs' ||
       data.runtime === 'nodejs-express' ||
       data.runtime === 'nodejs-nestjs';
+    const isPython =
+      data.runtime === 'python-sync' ||
+      data.runtime === 'python-async' ||
+      data.runtime === 'python-litestar' ||
+      data.runtime === 'python-flask' ||
+      data.runtime === 'python-celery';
     const runtimeHint = ru
       ? isNode
         ? 'Для Node.js тяжелый CPU блокирует Event Loop — вынесите задачи в worker_threads или отдельный сервис.'
-        : data.runtime === 'python-sync' || data.runtime === 'python-async'
+        : isPython
           ? 'Для Python рассмотрите увеличение числа воркеров или вынос горячих участков на Go/Rust.'
           : data.dbType === 'redis'
             ? 'Redis однопоточный: проверьте отсутствие тяжелых команд (KEYS *, большие HGETALL).'
             : 'CPU утилизация вызывает нелинейный рост задержек по закону очередей M/M/1.'
       : isNode
         ? 'Heavy CPU work blocks the Node.js Event Loop — offload it to worker_threads or a separate service.'
-        : data.runtime === 'python-sync' || data.runtime === 'python-async'
+        : isPython
           ? 'For Python, consider adding workers or moving hot paths to Go/Rust.'
           : data.dbType === 'redis'
             ? 'Redis is single-threaded: avoid expensive commands (KEYS *, large HGETALL).'
