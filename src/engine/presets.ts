@@ -24,7 +24,7 @@ export const PRESETS: ArchPreset[] = [
         type: 'archNode',
         position: { x: 40, y: 180 },
         data: {
-          label: 'Клиенты',
+          label: 'Clients',
           kind: 'client',
           instances: 1,
           vcpu: 1,
@@ -130,7 +130,7 @@ export const PRESETS: ArchPreset[] = [
         type: 'archNode',
         position: { x: 30, y: 190 },
         data: {
-          label: 'Клиенты',
+          label: 'Clients',
           kind: 'client',
           instances: 1,
           vcpu: 1,
@@ -246,7 +246,7 @@ export const PRESETS: ArchPreset[] = [
         type: 'archNode',
         position: { x: 20, y: 180 },
         data: {
-          label: 'События / SDK',
+          label: 'Events / SDK',
           kind: 'client',
           instances: 1,
           vcpu: 1,
@@ -353,7 +353,7 @@ export const PRESETS: ArchPreset[] = [
         type: 'archNode',
         position: { x: 30, y: 190 },
         data: {
-          label: 'Пользователи',
+          label: 'Users',
           kind: 'client',
           instances: 1,
           vcpu: 1,
@@ -410,7 +410,7 @@ export const PRESETS: ArchPreset[] = [
         type: 'archNode',
         position: { x: 850, y: 300 },
         data: {
-          label: 'Payment API (внешний)',
+          label: 'Payment API (external)',
           kind: 'externalApi',
           instances: 1,
           vcpu: 4,

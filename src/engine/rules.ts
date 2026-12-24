@@ -62,15 +62,19 @@ export function evaluateRulesForNode(
   const cpu = getMetric('cpu');
   if (cpu && cpu.utilization >= 0.7) {
     const isCrit = cpu.utilization >= 0.95;
+    const isNode =
+      data.runtime === 'nodejs' ||
+      data.runtime === 'nodejs-express' ||
+      data.runtime === 'nodejs-nestjs';
     const runtimeHint = ru
-      ? data.runtime === 'nodejs'
+      ? isNode
         ? 'Для Node.js тяжелый CPU блокирует Event Loop — вынесите задачи в worker_threads или отдельный сервис.'
         : data.runtime === 'python-sync' || data.runtime === 'python-async'
           ? 'Для Python рассмотрите увеличение числа воркеров или вынос горячих участков на Go/Rust.'
           : data.dbType === 'redis'
             ? 'Redis однопоточный: проверьте отсутствие тяжелых команд (KEYS *, большие HGETALL).'
             : 'CPU утилизация вызывает нелинейный рост задержек по закону очередей M/M/1.'
-      : data.runtime === 'nodejs'
+      : isNode
         ? 'Heavy CPU work blocks the Node.js Event Loop — offload it to worker_threads or a separate service.'
         : data.runtime === 'python-sync' || data.runtime === 'python-async'
           ? 'For Python, consider adding workers or moving hot paths to Go/Rust.'
@@ -122,32 +126,52 @@ export function evaluateRulesForNode(
             'Уменьшить время удержания транзакций в приложении',
             'Добавить Read-реплику для разгрузки чтения',
           ]
-        : data.runtime === 'php-fpm'
+        : data.runtime === 'php-apache'
           ? [
-              'Увеличить pm.max_children (проверив лимит RAM)',
+              'Перейти с Apache mod_php на Nginx + PHP-FPM для снижения расхода RAM',
+              'Увеличить MaxRequestWorkers (проверив лимит RAM)',
               'Сократить время ответов от БД и внешних API (асинхронные очереди)',
             ]
-          : [
-              'Увеличить размер пула соединений / число воркеров',
-              'Снизить latency W (оптимизация запросов, кэш)',
-              'Ввести backpressure / rate limiting и таймауты',
-            ]
+          : data.runtime === 'php-fpm' ||
+              data.runtime === 'php-laravel' ||
+              data.runtime === 'php-symfony' ||
+              data.runtime === 'php-yii2'
+            ? [
+                'Увеличить pm.max_children (проверив лимит RAM)',
+                'Сократить время ответов от БД и внешних API (асинхронные очереди)',
+                'Включить OPcache / кэш конфигов и рассмотреть Octane/RoadRunner',
+              ]
+            : [
+                'Увеличить размер пула соединений / число воркеров',
+                'Снизить latency W (оптимизация запросов, кэш)',
+                'Ввести backpressure / rate limiting и таймауты',
+              ]
       : data.dbType === 'postgres'
         ? [
             'Put PgBouncer (transaction pooling) in front of PostgreSQL',
             'Shorten transaction duration in the application',
             'Add a Read Replica to offload read queries',
           ]
-        : data.runtime === 'php-fpm'
+        : data.runtime === 'php-apache'
           ? [
-              'Increase pm.max_children (while checking RAM limits)',
+              'Migrate from Apache mod_php to Nginx + PHP-FPM to reduce RAM overhead',
+              'Increase MaxRequestWorkers (while checking RAM limits)',
               'Reduce DB/external API response time (use async queues)',
             ]
-          : [
-              'Increase connection pool size / worker count',
-              'Lower latency W (query optimization, caching)',
-              'Add backpressure, rate limiting, and timeouts',
-            ];
+          : data.runtime === 'php-fpm' ||
+              data.runtime === 'php-laravel' ||
+              data.runtime === 'php-symfony' ||
+              data.runtime === 'php-yii2'
+            ? [
+                'Increase pm.max_children (while checking RAM limits)',
+                'Reduce DB/external API response time (use async queues)',
+                'Enable OPcache / config caching and consider Octane or RoadRunner',
+              ]
+            : [
+                'Increase connection pool size / worker count',
+                'Lower latency W (query optimization, caching)',
+                'Add backpressure, rate limiting, and timeouts',
+              ];
 
     warnings.push({
       id: makeId(nodeId, 'concurrency', 'pool'),

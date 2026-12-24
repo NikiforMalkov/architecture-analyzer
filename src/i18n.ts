@@ -157,7 +157,15 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
     runtimeMeta: {
       nodejs: {
         concurrencyModel: 'Event Loop (1 поток на процесс)',
-        rpsPerVcpuHint: '~2 000–5 000 RPS (I/O-bound)',
+        rpsPerVcpuHint: '~3 000–6 000 RPS (I/O-bound)',
+      },
+      'nodejs-express': {
+        concurrencyModel: 'Event Loop + цепочка middleware',
+        rpsPerVcpuHint: '~1 800–3 500 RPS (I/O-bound)',
+      },
+      'nodejs-nestjs': {
+        concurrencyModel: 'Event Loop + DI-контейнер и пайпы',
+        rpsPerVcpuHint: '~1 200–2 500 RPS (I/O-bound)',
       },
       'python-async': {
         concurrencyModel: 'Event Loop + GIL (Uvicorn workers)',
@@ -173,7 +181,23 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
       },
       'php-fpm': {
         concurrencyModel: '1 запрос = 1 процесс (max_children)',
-        rpsPerVcpuHint: '~200–800 RPS',
+        rpsPerVcpuHint: '~250–800 RPS',
+      },
+      'php-apache': {
+        concurrencyModel: '1 запрос = 1 процесс (MaxRequestWorkers)',
+        rpsPerVcpuHint: '~120–400 RPS',
+      },
+      'php-laravel': {
+        concurrencyModel: '1 запрос = 1 процесс (boot фреймворка)',
+        rpsPerVcpuHint: '~120–350 RPS (без Octane)',
+      },
+      'php-symfony': {
+        concurrencyModel: '1 запрос = 1 процесс (DI-контейнер)',
+        rpsPerVcpuHint: '~150–450 RPS (prod cache)',
+      },
+      'php-yii2': {
+        concurrencyModel: '1 запрос = 1 процесс (ActiveRecord)',
+        rpsPerVcpuHint: '~200–550 RPS',
       },
     },
     metricLabels: {
@@ -277,7 +301,15 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
     runtimeMeta: {
       nodejs: {
         concurrencyModel: 'Event Loop (1 thread per process)',
-        rpsPerVcpuHint: '~2,000–5,000 RPS (I/O-bound)',
+        rpsPerVcpuHint: '~3,000–6,000 RPS (I/O-bound)',
+      },
+      'nodejs-express': {
+        concurrencyModel: 'Event Loop + middleware chain',
+        rpsPerVcpuHint: '~1,800–3,500 RPS (I/O-bound)',
+      },
+      'nodejs-nestjs': {
+        concurrencyModel: 'Event Loop + DI container & pipes',
+        rpsPerVcpuHint: '~1,200–2,500 RPS (I/O-bound)',
       },
       'python-async': {
         concurrencyModel: 'Event Loop + GIL (Uvicorn workers)',
@@ -293,7 +325,23 @@ export const TRANSLATIONS: Record<Lang, Translations> = {
       },
       'php-fpm': {
         concurrencyModel: '1 request = 1 process (max_children)',
-        rpsPerVcpuHint: '~200–800 RPS',
+        rpsPerVcpuHint: '~250–800 RPS',
+      },
+      'php-apache': {
+        concurrencyModel: '1 request = 1 process (MaxRequestWorkers)',
+        rpsPerVcpuHint: '~120–400 RPS',
+      },
+      'php-laravel': {
+        concurrencyModel: '1 request = 1 process (framework boot)',
+        rpsPerVcpuHint: '~120–350 RPS (without Octane)',
+      },
+      'php-symfony': {
+        concurrencyModel: '1 request = 1 process (DI container)',
+        rpsPerVcpuHint: '~150–450 RPS (prod cache)',
+      },
+      'php-yii2': {
+        concurrencyModel: '1 request = 1 process (ActiveRecord)',
+        rpsPerVcpuHint: '~200–550 RPS',
       },
     },
     metricLabels: {

@@ -9,10 +9,16 @@ export type NodeKind =
 
 export type RuntimeProfileId =
   | 'nodejs'
+  | 'nodejs-express'
+  | 'nodejs-nestjs'
   | 'python-async'
   | 'python-sync'
   | 'go'
-  | 'php-fpm';
+  | 'php-fpm'
+  | 'php-apache'
+  | 'php-laravel'
+  | 'php-symfony'
+  | 'php-yii2';
 
 export type DbProfileId =
   | 'postgres'

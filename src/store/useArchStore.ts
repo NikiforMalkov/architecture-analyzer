@@ -52,11 +52,11 @@ const initialSim = evaluateArchitecture(
   initialPreset.defaultPeak
 );
 
-function createDefaultNodeData(kind: NodeKind): ArchNodeData {
+function createDefaultNodeData(kind: NodeKind, lang: Lang): ArchNodeData {
   switch (kind) {
     case 'client':
       return {
-        label: 'Клиенты',
+        label: lang === 'ru' ? 'Клиенты' : 'Clients',
         kind: 'client',
         instances: 1,
         vcpu: 1,
@@ -315,21 +315,21 @@ export const useArchStore = create<ArchState>((set, get) => ({
   },
 
   addNode: (kind) => {
-    const { nodes, edges, globalRps, peakMultiplier } = get();
+    const { nodes, edges, globalRps, peakMultiplier, lang } = get();
     const id = `${kind}-${Date.now().toString().slice(-4)}`;
     const offset = (nodes.length % 5) * 35;
     const newNode: Node<ArchNodeData> = {
       id,
       type: 'archNode',
       position: { x: 320 + offset, y: 340 + offset },
-      data: createDefaultNodeData(kind),
+      data: createDefaultNodeData(kind, lang),
     };
     const updated = [...nodes, newNode];
     set({
       nodes: updated,
       selectedNodeId: id,
       selectedEdgeId: null,
-      simulation: evaluateArchitecture(updated, edges, globalRps, peakMultiplier),
+      simulation: evaluateArchitecture(updated, edges, globalRps, peakMultiplier, lang),
     });
   },
 
