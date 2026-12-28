@@ -33,6 +33,7 @@ interface ArchState {
   setGlobalPayloadKb: (payloadKb: number) => void;
   setPeakMultiplier: (mult: number) => void;
   loadPreset: (presetId: string) => void;
+  importGraph: (nodes: Node<ArchNodeData>[], edges: Edge<ArchEdgeData>[]) => void;
   onNodesChange: (changes: NodeChange<Node<ArchNodeData>>[]) => void;
   onEdgesChange: (changes: EdgeChange<Edge<ArchEdgeData>>[]) => void;
   onConnect: (connection: Connection) => void;
@@ -240,6 +241,18 @@ export const useArchStore = create<ArchState>((set, get) => ({
       selectedNodeId: null,
       selectedEdgeId: null,
       simulation: evaluateArchitecture(nodes, edges, preset.defaultRps, preset.defaultPeak, lang),
+    });
+  },
+
+  importGraph: (nodes, edges) => {
+    const { globalRps, peakMultiplier, lang } = get();
+    set({
+      activePresetId: 'custom-compose',
+      nodes,
+      edges,
+      selectedNodeId: null,
+      selectedEdgeId: null,
+      simulation: evaluateArchitecture(nodes, edges, globalRps, peakMultiplier, lang),
     });
   },
 
