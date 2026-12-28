@@ -132,6 +132,17 @@ export function evaluateRulesForNode(
             'Уменьшить время удержания транзакций в приложении',
             'Добавить Read-реплику для разгрузки чтения',
           ]
+        : data.dbType === 'mysql' || data.dbType === 'mariadb'
+          ? [
+              'Поставить ProxySQL для пулинга соединений и read/write split',
+              'Уменьшить время удержания транзакций и проверить индексы',
+              'Добавить Read-реплику для разгрузки чтения',
+            ]
+          : data.dbType === 'sqlite'
+            ? [
+                'Включить WAL-режим и увеличить busy_timeout',
+                'Вынести запись в очередь (один writer) или мигрировать на PostgreSQL/MySQL',
+              ]
         : data.runtime === 'php-apache'
           ? [
               'Перейти с Apache mod_php на Nginx + PHP-FPM для снижения расхода RAM',
@@ -158,6 +169,17 @@ export function evaluateRulesForNode(
             'Shorten transaction duration in the application',
             'Add a Read Replica to offload read queries',
           ]
+        : data.dbType === 'mysql' || data.dbType === 'mariadb'
+          ? [
+              'Put ProxySQL in front for connection pooling and read/write splitting',
+              'Shorten transaction duration and check indexes',
+              'Add a Read Replica to offload read queries',
+            ]
+          : data.dbType === 'sqlite'
+            ? [
+                'Enable WAL mode and increase busy_timeout',
+                'Serialize writes via a queue (single writer) or migrate to PostgreSQL/MySQL',
+              ]
         : data.runtime === 'php-apache'
           ? [
               'Migrate from Apache mod_php to Nginx + PHP-FPM to reduce RAM overhead',

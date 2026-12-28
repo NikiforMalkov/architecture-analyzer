@@ -25,9 +25,17 @@ export type RuntimeProfileId =
 
 export type DbProfileId =
   | 'postgres'
+  | 'mysql'
+  | 'mariadb'
+  | 'sqlite'
+  | 'mssql'
+  | 'cockroachdb'
   | 'clickhouse'
   | 'redis'
-  | 'mongodb';
+  | 'mongodb'
+  | 'elasticsearch'
+  | 'cassandra'
+  | 'dynamodb';
 
 export type EdgeOperation = 'read' | 'write' | 'mixed';
 
