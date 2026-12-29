@@ -34,6 +34,7 @@ interface ArchState {
   setPeakMultiplier: (mult: number) => void;
   loadPreset: (presetId: string) => void;
   importGraph: (nodes: Node<ArchNodeData>[], edges: Edge<ArchEdgeData>[]) => void;
+  applyTrafficProfile: (payloadKb: number, readRatio: number) => void;
   onNodesChange: (changes: NodeChange<Node<ArchNodeData>>[]) => void;
   onEdgesChange: (changes: EdgeChange<Edge<ArchEdgeData>>[]) => void;
   onConnect: (connection: Connection) => void;
@@ -253,6 +254,25 @@ export const useArchStore = create<ArchState>((set, get) => ({
       selectedNodeId: null,
       selectedEdgeId: null,
       simulation: evaluateArchitecture(nodes, edges, globalRps, peakMultiplier, lang),
+    });
+  },
+
+  applyTrafficProfile: (payloadKb, readRatio) => {
+    const { nodes, edges, globalRps, peakMultiplier, lang } = get();
+    const operation: ArchEdgeData['operation'] =
+      readRatio >= 0.75 ? 'read' : readRatio <= 0.25 ? 'write' : 'mixed';
+    const updatedEdges = edges.map((e) => ({
+      ...e,
+      data: {
+        ...(e.data ?? { trafficPercent: 100, fanOut: 1, payloadKb, operation }),
+        payloadKb,
+        operation,
+      },
+    }));
+    set({
+      globalPayloadKb: payloadKb,
+      edges: updatedEdges,
+      simulation: evaluateArchitecture(nodes, updatedEdges, globalRps, peakMultiplier, lang),
     });
   },
 

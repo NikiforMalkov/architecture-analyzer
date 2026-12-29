@@ -1,6 +1,6 @@
 import { useState, useRef } from 'react';
 import { createPortal } from 'react-dom';
-import { FileCode2, Upload, X, AlertCircle, CheckCircle2, Sparkles } from 'lucide-react';
+import { FileCode2, Upload, X, AlertCircle, CheckCircle2, Sparkles, Link2, Loader2 } from 'lucide-react';
 import { parseDockerCompose } from '../engine/composeParser';
 import { useArchStore } from '../store/useArchStore';
 
@@ -62,6 +62,8 @@ interface ImportComposeModalProps {
 export function ImportComposeModal({ open, onClose }: ImportComposeModalProps) {
   const { lang, importGraph } = useArchStore();
   const [text, setText] = useState('');
+  const [url, setUrl] = useState('');
+  const [loadingUrl, setLoadingUrl] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [warnings, setWarnings] = useState<string[]>([]);
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -81,6 +83,31 @@ export function ImportComposeModal({ open, onClose }: ImportComposeModalProps) {
       setWarnings([]);
     };
     reader.readAsText(file);
+  };
+
+  const handleFetchUrl = async () => {
+    const target = url.trim();
+    if (!target) return;
+    setLoadingUrl(true);
+    setError(null);
+    setWarnings([]);
+    try {
+      const res = await fetch(target);
+      if (!res.ok) {
+        throw new Error(`HTTP ${res.status} ${res.statusText}`);
+      }
+      const content = await res.text();
+      setText(content);
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : String(err);
+      setError(
+        isRu
+          ? `Не удалось загрузить URL (${msg}). Убедитесь, что сервер разрешает CORS.`
+          : `Failed to fetch URL (${msg}). Make sure the server allows CORS.`
+      );
+    } finally {
+      setLoadingUrl(false);
+    }
   };
 
   const handleImport = () => {
@@ -187,6 +214,30 @@ export function ImportComposeModal({ open, onClose }: ImportComposeModalProps) {
                 </span>
               </div>
             )}
+          </div>
+
+          <div className="flex items-center gap-2">
+            <div className="relative flex-1">
+              <Link2 className="w-3.5 h-3.5 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <input
+                type="url"
+                value={url}
+                onChange={(e) => setUrl(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter') handleFetchUrl();
+                }}
+                placeholder="https://raw.githubusercontent.com/.../docker-compose.yml"
+                className="w-full pl-8 pr-3 py-1.5 rounded-lg bg-slate-950 border border-slate-800 focus:border-sky-500/60 focus:outline-none text-xs text-slate-200 placeholder:text-slate-600"
+              />
+            </div>
+            <button
+              onClick={handleFetchUrl}
+              disabled={loadingUrl || !url.trim()}
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 disabled:opacity-50 border border-slate-700 text-xs font-medium text-slate-200 transition-colors shrink-0"
+            >
+              {loadingUrl && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
+              {isRu ? 'Загрузить' : 'Fetch'}
+            </button>
           </div>
 
           <textarea

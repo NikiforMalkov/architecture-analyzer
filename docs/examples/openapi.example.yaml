@@ -1,0 +1,142 @@
+openapi: 3.0.3
+info:
+  title: Notifications Microservice
+  version: 1.2.0
+  description: Small microservice for managing user notifications and delivery webhooks.
+
+paths:
+  /health:
+    get:
+      tags: [system]
+      summary: Liveness probe
+      responses:
+        "200":
+          description: ok
+
+  /api/v1/notifications:
+    get:
+      tags: [notifications]
+      summary: List user notifications
+      responses:
+        "200":
+          description: Paginated list of notifications
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    id:
+                      type: string
+                    userId:
+                      type: string
+                    channel:
+                      type: string
+                    title:
+                      type: string
+                    body:
+                      type: string
+                    read:
+                      type: boolean
+                    createdAt:
+                      type: string
+    post:
+      tags: [notifications]
+      summary: Send a new notification
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                userId:
+                  type: string
+                channel:
+                  type: string
+                title:
+                  type: string
+                body:
+                  type: string
+      responses:
+        "202":
+          description: Queued for delivery
+
+  /api/v1/notifications/{id}:
+    get:
+      tags: [notifications]
+      summary: Get notification by ID
+      responses:
+        "200":
+          description: Notification details
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: string
+                  title:
+                    type: string
+                  body:
+                    type: string
+                  status:
+                    type: string
+    patch:
+      tags: [notifications]
+      summary: Mark notification as read
+      responses:
+        "200":
+          description: Updated
+    delete:
+      tags: [notifications]
+      summary: Delete notification
+      responses:
+        "204":
+          description: Deleted
+
+  /api/v1/preferences:
+    get:
+      tags: [preferences]
+      summary: Get delivery preferences
+      responses:
+        "200":
+          description: User channel settings
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  emailEnabled:
+                    type: boolean
+                  pushEnabled:
+                    type: boolean
+                  smsEnabled:
+                    type: boolean
+    put:
+      tags: [preferences]
+      summary: Update delivery preferences
+      responses:
+        "200":
+          description: Saved
+
+  /api/v1/webhooks/delivery:
+    post:
+      tags: [webhooks]
+      summary: Delivery provider callback
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                eventId:
+                  type: string
+                status:
+                  type: string
+                deliveredAt:
+                  type: string
+      responses:
+        "200":
+          description: Accepted

@@ -1,10 +1,11 @@
-import { Activity, AlertTriangle, CheckCircle2, FileCode2, OctagonAlert, Plus } from 'lucide-react';
+import { Activity, AlertTriangle, CheckCircle2, FileCode2, FileJson, OctagonAlert, Plus } from 'lucide-react';
 import { useArchStore } from '../store/useArchStore';
 import { PRESETS } from '../engine/presets';
 import type { NodeKind } from '../engine/types';
 import { useState } from 'react';
 import { TRANSLATIONS } from '../i18n';
 import { ImportComposeModal } from './ImportComposeModal';
+import { ImportOpenApiModal } from './ImportOpenApiModal';
 
 const ADD_NODE_KINDS: NodeKind[] = [
   'service',
@@ -32,6 +33,7 @@ export function TopBar() {
   } = useArchStore();
   const [menuOpen, setMenuOpen] = useState(false);
   const [composeOpen, setComposeOpen] = useState(false);
+  const [openApiOpen, setOpenApiOpen] = useState(false);
   const t = TRANSLATIONS[lang];
 
   return (
@@ -150,6 +152,16 @@ export function TopBar() {
           <span className="hidden lg:inline">Compose</span>
         </button>
 
+        {/* Import OpenAPI / Swagger */}
+        <button
+          onClick={() => setOpenApiOpen(true)}
+          className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 hover:border-emerald-500/60 text-xs font-medium text-slate-200 transition-colors"
+          title={lang === 'ru' ? 'Профиль трафика из OpenAPI / Swagger' : 'Traffic profile from OpenAPI / Swagger'}
+        >
+          <FileJson className="w-3.5 h-3.5 text-emerald-400" />
+          <span className="hidden lg:inline">OpenAPI</span>
+        </button>
+
         {/* Add Node Dropdown */}
         <div className="relative">
           <button
@@ -216,6 +228,7 @@ export function TopBar() {
         </div>
       </div>
       <ImportComposeModal open={composeOpen} onClose={() => setComposeOpen(false)} />
+      <ImportOpenApiModal open={openApiOpen} onClose={() => setOpenApiOpen(false)} />
     </header>
   );
 }
